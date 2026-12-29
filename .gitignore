@@ -12,3 +12,10 @@ local.properties
 
 # Rust 交叉编译中间产物（jniLibs 下的 .so 是产物，需要保留）
 /native/tinyasr-android/target
+
+# 发布签名与本地打包产物
+keystore.properties
+/signing
+*.jks
+*.keystore
+/dist
