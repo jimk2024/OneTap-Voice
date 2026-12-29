@@ -37,7 +37,7 @@
 |---|---|
 | Recognizer | [TinyASR](https://github.com/TelegramMessenger/TinyASR) by Telegram Messenger |
 | Architecture | Zipformer2 streaming encoder-decoder + full-context second pass + Silero VAD |
-| Bundled model | `zh.tzf.gz` — quantized Chinese model, 37 MB, running on-device |
+| Bundled model | `zh.tzf.gz` — quantized TinyASR model for Chinese (`zh-Hans` + `zh-Hant`), 37 MB, running on-device. English shares its vocabulary, so English dictation works too |
 | Runtime | [`tinyasr`](https://crates.io/crates/tinyasr) 0.1 crate, cross-compiled to `arm64-v8a` / `x86_64` |
 | License | runtime: GPL-3.0-or-later · model: TinyASR’s own license exception |
 
@@ -109,6 +109,7 @@ The keyboard itself is deliberately minimal: one capsule in the middle, two roun
 - **🎨 Two palettes** — orange/white (default) and black/green, applied without changing layout or sizes.
 - **🤚 Left / right hand** — right-hand mode mirrors the side buttons across the centre line.
 - **⚙️ Gear in the corner** — jumps straight to settings from any app.
+- **🗣️ Chinese and English dictation** — the bundled model is Chinese-first (`zh-Hans` + `zh-Hant`); English runs through the same vocabulary and comes back already punctuated and capitalised.
 - **🌏 English and Chinese UI** — follows the system language automatically.
 - **📴 Fully offline model install** — the model ships in the APK and is unpacked into private storage on first launch.
 
@@ -264,7 +265,7 @@ Measured on an x86_64 emulator (so treat these as ballpark, not benchmarks):
 
 ## Limitations
 
-- Only the Chinese model is bundled; other languages need the steps above.
+- Only the Chinese model is bundled. English works because it shares that model's vocabulary — there is no dedicated English model, so English accuracy is not benchmarked.
 - No punctuation editing UI — the second pass decides punctuation.
 - No swipe typing, no clipboard tools, no emoji panel. It is a voice key, not a full keyboard.
 - The project is GPL-3.0 and the recognizer is GPL-3.0-or-later, so a closed-source build is not an option without swapping the engine behind `TinyAsrEngine`.
