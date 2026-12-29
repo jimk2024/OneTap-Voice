@@ -1,5 +1,6 @@
 <div align="center">
-<h1>🎙️ OneTap Voice</h1>
+<p><img src="docs/assets/app-icon.png" width="112" height="112" alt="OneTap Voice" /></p>
+<h1>OneTap Voice</h1>
 
 <p><strong>A voice keyboard that never leaves your phone.</strong><br />Tap the capsule, speak, and the text is already in the field — no network, no round trip, no account.</p>
 

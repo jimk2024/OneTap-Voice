@@ -1,5 +1,6 @@
 <div align="center">
-<h1>🎙️ OneTap Voice</h1>
+<p><img src="docs/assets/app-icon.png" width="112" height="112" alt="OneTap Voice" /></p>
+<h1>OneTap Voice</h1>
 
 <p><strong>一个从不把语音传出手机的输入法。</strong><br />点一下胶囊、说话，文字已经落在输入框里——不联网、不中转、不需要账号。</p>
 
