@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 外发光：两层半透明胶囊模拟图标里的橙色 bloom -->
+    <path
+        android:pathData="M39,32 H69 A22,22 0 0 1 69,76 H39 A22,22 0 0 1 39,32 Z"
+        android:fillColor="#1AFF5A36" />
+    <path
+        android:pathData="M39,35.5 H69 A18.5,18.5 0 0 1 69,72.5 H39 A18.5,18.5 0 0 1 39,35.5 Z"
+        android:fillColor="#33FF5A36" />
+
+    <!-- 胶囊本体：左上偏亮 → 右下偏深 -->
+    <path android:pathData="M39,39 H69 A15,15 0 0 1 69,69 H39 A15,15 0 0 1 39,39 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="26"
+                android:startY="40"
+                android:endX="82"
+                android:endY="68">
+                <item android:color="#FFFF8A5C" android:offset="0" />
+                <item android:color="#FFFF5A36" android:offset="0.55" />
+                <item android:color="#FFE8421F" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 5 根白色圆头竖条，中间最高 -->
+    <path
+        android:pathData="M41.2,59 L41.2,49"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M47.6,62 L47.6,46"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,66 L54,42"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M60.4,62 L60.4,46"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M66.8,59 L66.8,49"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round" />
+</vector>

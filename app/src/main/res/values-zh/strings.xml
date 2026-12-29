@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OneTap Voice</string>
+    <string name="ime_label">OneTap Voice</string>
+    <string name="subtype_zh">中文</string>
+
+    <!-- 引导首页 -->
+    <string name="app_slogan">100% 离线推理 · 零网络上传</string>
+    <string name="steps_section_title">三步完成设置</string>
+
+    <string name="step1_title">申请麦克风权限</string>
+    <string name="step1_desc">仅在本机采集语音用于识别，音频不会离开手机。</string>
+    <string name="step1_action">立即授权</string>
+    <string name="step1_action_done">重新检查</string>
+    <string name="step1_done">已授权</string>
+
+    <string name="step2_title">启用「OneTap Voice」</string>
+    <string name="step2_desc">进入系统「语言和输入法」列表，打开本输入法开关。</string>
+    <string name="step2_action">前往设置</string>
+    <string name="step2_done">已启用</string>
+
+    <string name="step3_title">切换到本输入法</string>
+    <string name="step3_desc">弹出系统输入法选择器，选中「OneTap Voice」。</string>
+    <string name="step3_action">切换输入法</string>
+    <string name="step3_done">当前输入法</string>
+
+    <string name="palette_title">面板配色</string>
+    <string name="palette_desc">切换后下次弹出键盘即生效，布局与尺寸不变</string>
+    <string name="palette_orange_white">橙白 · 默认</string>
+    <string name="palette_orange_white_desc">纯白面板 + 电光橙</string>
+    <string name="palette_black_green">黑绿</string>
+    <string name="palette_black_green_desc">近黑面板 + 荧光绿</string>
+    <string name="hand_title">左右手模式</string>
+    <string name="hand_desc">右手模式会把两侧按钮镜像到中轴另一侧，方便单手够到</string>
+    <string name="hand_left">左手</string>
+    <string name="hand_right">右手</string>
+    <string name="privacy_note">本应用未申请 INTERNET 权限，识别全程在设备本地完成。</string>
+
+    <!-- 输入法面板 -->
+    <string name="kb_idle">轻点说话</string>
+    <string name="kb_idle_hold">按住说话</string>
+    <string name="kb_mode_tap">点按</string>
+    <string name="kb_mode_hold">按住</string>
+    <string name="kb_release_cancel">松开取消</string>
+    <string name="kb_refining">精修上屏…</string>
+    <string name="kb_hint_tap_stop">再点一下结束</string>
+    <string name="kb_hint_hold">松手上屏 · 上滑取消</string>
+    <string name="kb_footer">100% 离线推理 · 零网络上传</string>
+    <string name="kb_backspace">退格</string>
+    <string name="kb_enter">换行</string>
+    <string name="kb_switch">切换键盘</string>
+    <string name="kb_settings">设置</string>
+
+    <string name="ime_need_permission">请先在「OneTap Voice」中授权麦克风</string>
+    <string name="ime_error_audio">麦克风暂时不可用，请稍后重试</string>
+    <string name="ime_status_empty">没有听清，请再说一次</string>
+    <string name="ime_engine_loading">离线模型加载中，请稍后再试</string>
+    <string name="ime_engine_unavailable">离线模型不可用，请重装完整安装包</string>
+</resources>

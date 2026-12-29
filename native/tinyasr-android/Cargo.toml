@@ -1,0 +1,21 @@
+[package]
+name = "tinyasr-android"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "TinyASR 的 Android C ABI 封装（复用官方 tinyasr crate）"
+
+[lib]
+name = "tinyasr_android"
+crate-type = ["cdylib"]
+
+[dependencies]
+# 官方 TinyASR 运行时（零依赖：内置 Zipformer2 流式 + 全上下文精修 + Silero VAD）
+tinyasr = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

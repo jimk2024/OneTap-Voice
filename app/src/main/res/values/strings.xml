@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OneTap Voice</string>
+    <string name="ime_label">OneTap Voice</string>
+    <string name="subtype_zh">Chinese</string>
+
+    <!-- Onboarding -->
+    <string name="app_slogan">100% on-device · nothing uploaded</string>
+    <string name="steps_section_title">Three steps to set up</string>
+
+    <string name="step1_title">Grant microphone access</string>
+    <string name="step1_desc">Audio is captured on this phone only and never leaves the device.</string>
+    <string name="step1_action">Allow</string>
+    <string name="step1_action_done">Check again</string>
+    <string name="step1_done">Granted</string>
+
+    <string name="step2_title">Enable "OneTap Voice"</string>
+    <string name="step2_desc">Open the system Languages &amp; input list and turn this keyboard on.</string>
+    <string name="step2_action">Open settings</string>
+    <string name="step2_done">Enabled</string>
+
+    <string name="step3_title">Switch to this keyboard</string>
+    <string name="step3_desc">Open the system keyboard picker and choose OneTap Voice.</string>
+    <string name="step3_action">Switch keyboard</string>
+    <string name="step3_done">Current keyboard</string>
+
+    <string name="palette_title">Keyboard palette</string>
+    <string name="palette_desc">Applies the next time the keyboard opens; layout and sizes stay the same</string>
+    <string name="palette_orange_white">Orange · default</string>
+    <string name="palette_orange_white_desc">Pure white panel + electric orange</string>
+    <string name="palette_black_green">Black green</string>
+    <string name="palette_black_green_desc">Near-black panel + neon green</string>
+    <string name="hand_title">Left / right hand</string>
+    <string name="hand_desc">Right-hand mode mirrors the side buttons across the centre line</string>
+    <string name="hand_left">Left</string>
+    <string name="hand_right">Right</string>
+    <string name="privacy_note">This app has no INTERNET permission: recognition runs entirely on-device.</string>
+
+    <!-- Keyboard panel -->
+    <string name="kb_idle">Tap to talk</string>
+    <string name="kb_idle_hold">Hold to talk</string>
+    <string name="kb_mode_tap">Tap</string>
+    <string name="kb_mode_hold">Hold</string>
+    <string name="kb_release_cancel">Release to cancel</string>
+    <string name="kb_refining">Polishing…</string>
+    <string name="kb_hint_tap_stop">Tap again to stop</string>
+    <string name="kb_hint_hold">Release to send</string>
+    <string name="kb_footer">100% on-device · offline</string>
+    <string name="kb_backspace">Backspace</string>
+    <string name="kb_enter">New line</string>
+    <string name="kb_switch">Switch keyboard</string>
+    <string name="kb_settings">Settings</string>
+
+    <string name="ime_need_permission">Grant microphone access in OneTap Voice first</string>
+    <string name="ime_error_audio">Microphone unavailable, please try again</string>
+    <string name="ime_status_empty">Didn\'t catch that, please try again</string>
+    <string name="ime_engine_loading">Loading the offline model…</string>
+    <string name="ime_engine_unavailable">Offline model unavailable, please reinstall the full app</string>
+</resources>

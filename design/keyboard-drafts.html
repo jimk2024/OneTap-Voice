@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一键语音输入 · 输入法布局设计稿（A / B / C）</title>
+<style>
+  :root{
+    --accent:#FF5A36; --accent-deep:#E8431F;
+    --page:#0B0B0D; --page-light:#F2F2F5;
+    --ink:#F5F5F7; --ink-light:#18181B;
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+    --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:48px 40px 80px;
+    background:radial-gradient(1200px 600px at 50% -10%, #1a1a1f 0%, var(--page) 60%);
+    color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased;
+  }
+  h1{font-size:22px; font-weight:600; letter-spacing:.4px; margin:0 0 6px}
+  .sub{color:rgba(245,245,247,.45); font-size:12.5px; margin:0 0 40px; font-family:var(--mono); letter-spacing:.5px}
+  .draft{margin-bottom:54px}
+  .draft h2{font-size:15px; font-weight:600; margin:0 0 4px; letter-spacing:.6px}
+  .draft h2 span{color:var(--accent); margin-right:8px}
+  .draft .note{color:rgba(245,245,247,.42); font-size:12px; margin:0 0 16px; line-height:1.7}
+  .row{display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap}
+  .col{display:flex; flex-direction:column; gap:8px}
+  .tag{font-family:var(--mono); font-size:10px; letter-spacing:1.2px; color:rgba(245,245,247,.35)}
+
+  /* ---------- 手机舞台 ---------- */
+  .phone{
+    zoom:1.55; width:411px; height:214px; border-radius:34px; overflow:hidden;
+    display:flex; align-items:flex-end; position:relative;
+  }
+  .phone.dark{background:linear-gradient(180deg,#101013,#0A0A0C)}
+  .phone.light{background:linear-gradient(180deg,#EDEDF1,#F7F7FA)}
+  .appbg{position:absolute; inset:0; font-size:11px; padding:16px 18px; line-height:1.9}
+  .dark .appbg{color:rgba(245,245,247,.16)}
+  .light .appbg{color:rgba(24,24,27,.16)}
+
+  /* ---------- 键盘卡片 ---------- */
+  .kb{position:relative; width:100%; padding:0 12px 10px}
+  .card{
+    border-radius:28px; padding:14px 14px 11px;
+    backdrop-filter:blur(28px); position:relative;
+  }
+  .dark .card{background:rgba(24,24,27,.93); border:1px solid rgba(255,255,255,.075); box-shadow:0 10px 28px rgba(0,0,0,.55)}
+  .light .card{background:rgba(255,255,255,.94); border:1px solid rgba(0,0,0,.075); box-shadow:0 10px 26px rgba(24,24,27,.10)}
+  .main{display:flex; align-items:center; justify-content:space-between}
+
+  /* 圆形按钮 */
+  .circle{
+    display:flex; align-items:center; justify-content:center; border-radius:50%;
+    width:44px; height:44px; flex:0 0 44px; padding:0; border:1px solid transparent;
+    background:transparent; cursor:default;
+  }
+  .dark .circle{color:rgba(245,245,247,.78); background:rgba(255,255,255,.055); border-color:rgba(255,255,255,.09)}
+  .light .circle{color:rgba(24,24,27,.72); background:rgba(0,0,0,.038); border-color:rgba(0,0,0,.07)}
+  .circle svg{width:19px; height:19px; display:block}
+  .circle.ghost{background:transparent; border-color:rgba(255,255,255,.16)}
+  .light .circle.ghost{background:transparent; border-color:rgba(24,24,27,.14)}
+
+  /* 胶囊 */
+  .capsule{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    border-radius:999px; border:1px solid transparent;
+    font-size:13px; font-weight:500; letter-spacing:.4px; white-space:nowrap;
+  }
+  .dark .capsule.idle{background:rgba(255,255,255,.055); border-color:rgba(255,255,255,.09); color:var(--ink)}
+  .light .capsule.idle{background:rgba(0,0,0,.035); border-color:rgba(0,0,0,.07); color:var(--ink-light)}
+  .capsule.idle svg{width:17px;height:17px;color:var(--accent)}
+  .capsule.rec{
+    background:linear-gradient(90deg,#FF7A45 0%, var(--accent) 55%, var(--accent-deep) 100%);
+    color:#fff; box-shadow:0 6px 18px rgba(255,90,54,.34);
+  }
+  .capsule.cancel{
+    background:rgba(255,255,255,.08); border-color:rgba(255,90,54,.55); color:var(--ink);
+  }
+  .light .capsule.cancel{background:rgba(0,0,0,.045); border-color:rgba(255,90,54,.55); color:var(--ink-light)}
+  .waves{display:flex; align-items:center; gap:4px}
+  .waves i{display:block; width:3.5px; border-radius:2px; background:#fff; height:12px}
+  .waves i:nth-child(2){height:22px} .waves i:nth-child(3){height:30px}
+  .waves i:nth-child(4){height:19px} .waves i:nth-child(5){height:11px}
+
+  /* 底部一行 */
+  .footer{display:flex; align-items:center; margin-top:10px; gap:8px}
+  .chip{
+    display:flex; align-items:center; justify-content:center; gap:5px; flex:0 0 70px;
+    height:20px; border-radius:9px; font-family:var(--mono); font-size:9px; letter-spacing:.8px;
+  }
+  .dark .chip{color:rgba(245,245,247,.6); background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.085)}
+  .light .chip{color:rgba(24,24,27,.55); background:rgba(0,0,0,.035); border:1px solid rgba(0,0,0,.065)}
+  .chip svg{width:10px;height:10px}
+  .dot{width:4px;height:4px;border-radius:50%;background:rgba(245,245,247,.35)}
+  .light .dot{background:rgba(24,24,27,.3)}
+  .dot.on{background:var(--accent)}
+  .caption{
+    flex:1 1 auto; text-align:center; font-family:var(--mono); font-size:9px;
+    letter-spacing:.7px; white-space:nowrap;
+  }
+  .dark .caption{color:rgba(245,245,247,.34)}
+  .light .caption{color:rgba(24,24,27,.35)}
+
+  /* 草稿预览条（录音态用） */
+  .preview{display:flex; align-items:center; gap:8px; margin-bottom:12px}
+  .preview .text{flex:1 1 auto; font-size:11.5px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+  .dark .preview .text{color:rgba(245,245,247,.8)}
+  .light .preview .text{color:rgba(24,24,27,.8)}
+  .badge{
+    flex:0 0 auto; font-family:var(--mono); font-size:8.5px; padding:1.5px 5px; border-radius:6px;
+    color:var(--accent); background:rgba(255,90,54,.14); border:1px solid rgba(255,90,54,.28);
+  }
+
+  /* ---------- 规格表 ---------- */
+  .spec{
+    margin:18px 0 0; padding:14px 16px; border-radius:14px; list-style:none;
+    background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.07);
+    font-size:11.5px; line-height:2; color:rgba(245,245,247,.62); max-width:900px;
+  }
+  .spec b{color:rgba(245,245,247,.92); font-weight:600}
+  .spec code{font-family:var(--mono); font-size:11px; color:#FFB49E}
+  .note2{margin-top:14px; font-size:11.5px; color:rgba(245,245,247,.35); font-family:var(--mono); letter-spacing:.4px}
+</style>
+</head>
+<body>
+
+<h1>一键语音输入 · 输入法布局设计稿</h1>
+<p class="sub">三版对称方案 / 411dp 宽 / 胶囊居中 / 左右各一枚圆形按钮 / 底部两枚小按钮夹住说明文字</p>
+
+<!-- ============ A ============ -->
+<section class="draft">
+  <h2><span>A</span>幽灵描边 · 44dp 圆钮 + 150dp 胶囊</h2>
+  <p class="note">圆形按钮用「浅底 + 1dp 描边」，存在感克制；底部两枚 70dp 等宽小按钮把说明文字精确夹在正中。整卡高度约 118dp。</p>
+  <div class="row">
+
+    <div class="col">
+      <span class="tag">DARK / IDLE</span>
+      <div class="phone dark">
+        <div class="appbg">输入框里已有的文字……</div>
+        <div class="kb"><div class="card">
+          <div class="main">
+            <button class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6H9L4 12l5 6h11a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/><path d="M12 10l4 4M16 10l-4 4"/></svg></button>
+            <div class="capsule idle" style="width:150px;height:60px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              轻点说话
+            </div>
+            <button class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6"/><path d="M19.4 13a7.5 7.5 0 1 1-1.9-7.4L20 8"/></svg></button>
+          </div>
+          <div class="footer">
+            <span class="chip"><i class="dot on"></i>点按</span>
+            <span class="caption">100% 离线推理 · 零网络上传</span>
+            <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>切回</span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <span class="tag">LIGHT / RECORDING</span>
+      <div class="phone light">
+        <div class="appbg">输入框里已有的文字……</div>
+        <div class="kb"><div class="card">
+          <div class="preview">
+            <span class="text">今天天气不错我们下午去公园走走</span>
+            <span class="badge">中 · ZH-HANS</span>
+          </div>
+          <div class="main">
+            <button class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6H9L4 12l5 6h11a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/><path d="M12 10l4 4M16 10l-4 4"/></svg></button>
+            <div class="capsule rec" style="width:150px;height:60px">
+              <span class="waves"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <button class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6"/><path d="M19.4 13a7.5 7.5 0 1 1-1.9-7.4L20 8"/></svg></button>
+          </div>
+          <div class="footer">
+            <span class="chip"><i class="dot"></i>按住</span>
+            <span class="caption">100% 离线推理 · 零网络上传</span>
+            <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>切回</span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+  <ul class="spec">
+    <li><b>圆钮</b> <code>44×44dp</code>，圆角 50%，图标 19dp，底色 <code>rgba(255,255,255,.055)</code> + 1dp 描边</li>
+    <li><b>胶囊</b> <code>150×60dp</code>，全圆角；两侧各留 44dp 圆钮 + 弹性留白，胶囊始终居中</li>
+    <li><b>底部</b> 两枚 <code>70×20dp</code> 等宽 chip，左「模式」右「切回系统键盘」，说明文字 flex 居中</li>
+    <li><b>卡片</b> 高约 <code>118dp</code>，左右留白 12dp，圆角 28dp，深色 <code>#18181B</code>@93% / 浅色 <code>#FFFFFF</code>@94%</li>
+  </ul>
+</section>
+
+<!-- ============ B ============ -->
+<section class="draft">
+  <h2><span>B</span>实心浅底 · 44dp 圆钮 + 150dp 宽胶囊</h2>
+  <p class="note">胶囊更宽更"实"，主打一键说话的存在感；圆钮去掉描边只留浅底；底部小按钮无边框、只有圆点 + 文字，整卡高度约 112dp。</p>
+  <div class="row">
+
+    <div class="col">
+      <span class="tag">DARK / IDLE</span>
+      <div class="phone dark">
+        <div class="appbg">输入框里已有的文字……</div>
+        <div class="kb"><div class="card" style="padding:12px 14px 10px">
+          <div class="main">
+            <button class="circle" style="border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6H9L4 12l5 6h11a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/><path d="M12 10l4 4M16 10l-4 4"/></svg></button>
+            <div class="capsule idle" style="width:150px;height:62px;font-size:13.5px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              轻点说话
+            </div>
+            <button class="circle" style="border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6"/><path d="M19.4 13a7.5 7.5 0 1 1-1.9-7.4L20 8"/></svg></button>
+          </div>
+          <div class="footer" style="margin-top:8px">
+            <span class="chip" style="flex:0 0 62px;background:transparent;border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 5v6h-6"/><path d="M19.4 13a7.5 7.5 0 1 1-1.9-7.4L20 8"/></svg>换行</span>
+            <span class="caption">100% 离线 · 零上传</span>
+            <span class="chip" style="flex:0 0 62px;background:transparent;border-color:transparent"><i class="dot on"></i>点按</span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <span class="tag">LIGHT / IDLE</span>
+      <div class="phone light">
+        <div class="appbg">输入框里已有的文字……</div>
+        <div class="kb"><div class="card" style="padding:12px 14px 10px">
+          <div class="main">
+            <button class="circle" style="border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 6H9L4 12l5 6h11a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/><path d="M12 10l4 4M16 10l-4 4"/></svg></button>
+            <div class="capsule idle" style="width:150px;height:62px;font-size:13.5px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              按住说话
+            </div>
+            <button class="circle" style="border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6"/><path d="M19.4 13a7.5 7.5 0 1 1-1.9-7.4L20 8"/></svg></button>
+          </div>
+          <div class="footer" style="margin-top:8px">
+            <span class="chip" style="flex:0 0 62px;background:transparent;border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 5v6h-6"/><path d="M19.4 13a7.5 7.5 0 1 1-1.9-7.4L20 8"/></svg>换行</span>
+            <span class="caption">100% 离线 · 零上传</span>
+            <span class="chip" style="flex:0 0 62px;background:transparent;border-color:transparent"><i class="dot on"></i>按住</span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+  <ul class="spec">
+    <li><b>圆钮</b> <code>44×44dp</code>，无描边，仅 5% 浅底；图标 19dp</li>
+    <li><b>胶囊</b> <code>150×62dp</code>，主行三件套总宽 238dp，两侧各留 74dp 呼吸区</li>
+    <li><b>底部</b> 左「换行」右「模式」无边框 chip（<code>62dp</code>），说明文字缩短为「100% 离线 · 零上传」保证 9sp 不换行</li>
+    <li><b>取舍</b> 换行从圆钮下沉到 chip，圆钮只有退格 / 切回系统键盘</li>
+  </ul>
+</section>
+
+<!-- ============ C ============ -->
+<section class="draft">
+  <h2><span>C</span>极简无底 · 40dp 圆钮 + 126dp 胶囊（最紧凑）</h2>
+  <p class="note">圆钮只剩图标没有底色，靠 40dp 的触摸热区；整卡高度压到约 104dp，接近系统键盘的克制感。</p>
+  <div class="row">
+
+    <div class="col">
+      <span class="tag">DARK / IDLE</span>
+      <div class="phone dark" style="height:196px">
+        <div class="appbg">输入框里已有的文字……</div>
+        <div class="kb"><div class="card" style="padding:12px 12px 9px">
+          <div class="main">
+            <button class="circle" style="width:40px;height:40px;flex:0 0 40px;background:transparent;border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 6H9L4 12l5 6h11a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/><path d="M12 10l4 4M16 10l-4 4"/></svg></button>
+            <div class="capsule idle" style="width:126px;height:56px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              轻点说话
+            </div>
+            <button class="circle" style="width:40px;height:40px;flex:0 0 40px;background:transparent;border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6"/><path d="M19.4 13a7.5 7.5 0 1 1-1.9-7.4L20 8"/></svg></button>
+          </div>
+          <div class="footer" style="margin-top:7px">
+            <span class="chip" style="flex:0 0 40px;background:transparent;border-color:transparent"><i class="dot on"></i>点按</span>
+            <span class="caption">100% 离线推理 · 零网络上传</span>
+            <span class="chip" style="flex:0 0 40px;background:transparent;border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M7 14h10"/></svg></span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <span class="tag">LIGHT / 上滑取消态</span>
+      <div class="phone light" style="height:196px">
+        <div class="appbg">输入框里已有的文字……</div>
+        <div class="kb"><div class="card" style="padding:12px 12px 9px">
+          <div class="preview" style="margin-bottom:10px">
+            <span class="text">今天天气不错我们下午</span>
+            <span class="badge">中</span>
+          </div>
+          <div class="main">
+            <button class="circle" style="width:40px;height:40px;flex:0 0 40px;background:transparent;border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 6H9L4 12l5 6h11a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1z"/><path d="M12 10l4 4M16 10l-4 4"/></svg></button>
+            <div class="capsule cancel" style="width:126px;height:56px;font-size:12px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" style="width:15px;height:15px;color:var(--accent)"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              松开取消
+            </div>
+            <button class="circle" style="width:40px;height:40px;flex:0 0 40px;background:transparent;border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6"/><path d="M19.4 13a7.5 7.5 0 1 1-1.9-7.4L20 8"/></svg></button>
+          </div>
+          <div class="footer" style="margin-top:7px">
+            <span class="chip" style="flex:0 0 40px;background:transparent;border-color:transparent"><i class="dot"></i>按住</span>
+            <span class="caption">100% 离线推理 · 零网络上传</span>
+            <span class="chip" style="flex:0 0 40px;background:transparent;border-color:transparent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M7 14h10"/></svg></span>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+  <ul class="spec">
+    <li><b>圆钮</b> <code>40×40dp</code> 无底色，靠触摸热区；图标 18dp</li>
+    <li><b>胶囊</b> <code>126×56dp</code>，整卡约 <code>104dp</code>（和现在的高度一致）</li>
+    <li><b>底部</b> 左「模式」右「切回」（图标型 40dp），说明文字仍保持 9sp 全量</li>
+    <li><b>风险</b> 无底色的圆钮在深色背景上辨识度最弱，需要靠触觉反馈补足</li>
+  </ul>
+</section>
+
+<p class="note2">注：三版的信息架构相同 —— 圆钮 = 退格 / 换行（B 版不同，见其规格），底部两枚等宽小按钮 = 模式 / 切回系统键盘；草稿栏与语种角标保持现状。</p>
+
+</body>
+</html>
